@@ -1,0 +1,36 @@
+class ApiError extends Error {
+    constructor(statusCode, message, details = null){
+        super(message)
+        this.statusCode = statusCode
+        this.details = details
+        this.isOperational = true
+        Error.captureStackTrace(this, this.constructor)
+    }
+
+    static badRequest(message = "Bad request", details = null){
+        return new ApiError(400, message)
+    }
+
+    static unauthorized(message = "Unauthorized", details = null){
+        return new ApiError(401, message)
+    }
+
+    static conflict(message = "Conflict", details = null){
+        return new ApiError(409, message)
+    }
+
+    static forbidden(message = "forbidden", details = null){
+        return new ApiError(403, message)
+    }
+
+    static notFound(message = "not found", details = null){
+        return new ApiError(404, message)
+    }
+
+    static internal(message = "Internal server error", details = null) {
+        return new ApiError(500, message)
+    }
+    
+}
+
+export default ApiError
